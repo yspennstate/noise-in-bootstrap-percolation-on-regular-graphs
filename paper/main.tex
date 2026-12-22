@@ -1,0 +1,520 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\P}{P}
+\setlength{\emergencystretch}{2.5em}
+\numberwithin{equation}{section}
+\hypersetup{pdftitle={Noise in bootstrap percolation on regular graphs},pdfauthor={Yitzchak Shmalo}}
+
+\title{Noise in bootstrap percolation on regular graphs}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\date{December 2026}
+\subjclass[2020]{60K35, 05C80, 06E30, 82B43}
+\keywords{bootstrap percolation, noise sensitivity, noise stability, random regular graphs, expander graphs}
+
+\raggedbottom
+\begin{document}
+\begin{abstract}
+In $k$-neighbour bootstrap percolation on a finite graph, random seeds are infected, and a vertex with at least $k$ infected neighbours becomes infected.
+We study how the event that all vertices are finally infected reacts, at the critical density, to resampling a fraction $\varepsilon$ of the seeds. On random $d$-regular graphs with
+$2\le k\le d-2$ the correlation between the two outcomes converges in probability to a function of $d$, $k$ and $\varepsilon$, which tends to $1$ as $\varepsilon\to0$. So the event is noise stable for almost every graph. This answers a question
+of Bartha and Pete. They also asked whether the event is noise sensitive exactly when the critical density tends to $0$. It is not: for all $2\le k\le d-2$ there are connected $d$-regular graphs with critical density
+bounded away from $0$ and $1$ on which it is noise sensitive. They can be chosen as expanders, and this disproves a conjecture in the same paper.
+\end{abstract}
+\maketitle
+\markboth{Noise in bootstrap percolation on regular graphs}{Noise in bootstrap percolation on regular graphs}
+
+\section{Introduction}\label{sec:intro}
+
+Let $G$ be a finite graph and $k\ge1$. In $k$-neighbour bootstrap percolation each vertex is a \emph{seed} with probability $p$, independently.
+Seeds are infected, and a vertex which is not infected becomes infected when at least $k$ of its neighbours are.
+Let $\omega$ be the set of seeds, and let $f(\omega)=1$ if every vertex is finally infected and $f(\omega)=0$ otherwise. The critical density
+$p_c(G,k)$ is the $p$ for which $\P_p(f=1)=\frac12$. For $\varepsilon\in[0,1]$ let $\omega^\varepsilon$ be obtained from $\omega$ by resampling
+the state of each vertex independently with probability $\varepsilon$.
+
+A sequence of graphs $G_n$ is called \emph{noise sensitive} (for the $k$-neighbour rule) if at $p=p_c(G_n,k)$ the correlation of $f(\omega)$ and $f(\omega^\varepsilon)$ tends to
+$0$ for every $\varepsilon\in(0,1)$. It is \emph{noise insensitive} if the lower limit of the correlation is positive for every $\varepsilon\in(0,1)$, and \emph{noise stable} if
+\[
+ \lim_{\varepsilon\to0}\liminf_{n\to\infty}\operatorname{Corr}\bigl(f(\omega),f(\omega^\varepsilon)\bigr)=1 .
+\]
+These notions are due to Benjamini, Kalai and Schramm~\cite{BKS99}; see the book of Garban and Steif~\cite{GS14}.
+
+Bartha and Pete~\cite{BP15} studied them for bootstrap percolation. On the boxes $[n]^d$ with $k=2$, where the critical density tends to $0$, they proved noise sensitivity. On the uniform random $d$-regular graph $G_{n,d}$ with
+$2\le k\le d-2$ the critical density tends to a number $p_c\in(0,1)$, which was found by Balogh and Pittel~\cite{BP07}, and Bartha and Pete proved
+insensitivity in the following form: for every $\varepsilon<1$ and $\eta>0$ there is a $\delta>0$ such that, for large $n$, the correlation is larger than $\delta$ with probability at least $1-\eta$ over the graph.
+They asked three questions, which we discuss in this paper.
+\begin{itemize}
+\item (Question 1.4(a)) For a given $\varepsilon$, is there one $\delta>0$ for which the probability over the graph tends to $1$?
+\item (Question 1.4(b)) Is complete infection on $G_{n,d}$ even noise stable, for most graphs?
+\item (Question 1.3) Is it true for all sequences of finite graphs that complete infection is noise sensitive if $p_c(G_n,k)\to0$ and noise insensitive if $\liminf p_c(G_n,k)>0$?
+\end{itemize}
+The answers are yes, yes and no.
+
+\subsection*{Random regular graphs}
+We write $G^*(n,d)$ for the random $d$-regular multigraph of the configuration model~\cite{Bol80}: every vertex gets $d$ half-edges, and the $dn$ half-edges are matched uniformly at random, where $dn$ is even. A vertex becomes infected when at least $k$ of its half-edges are matched to half-edges of
+infected vertices. Let
+\begin{equation}\label{eq:pc}
+ g(z)=\P(\mathrm{Bin}(d-1,1-z)\le k-1),\qquad 1-p_c=\inf_{0<z\le1}\frac z{g(z)} .
+\end{equation}
+This is the critical density of~\cite{BP07}. We write $\P_G$ and $\operatorname{Corr}_G$ for probabilities and correlations over the seeds and the resampling, for a given graph $G$.
+
+\begin{theorem}\label{thm:stable}
+Let $2\le k\le d-2$, and let $G$ be $G_{n,d}$ or $G^*(n,d)$. Let the seeds have density $p=p_n$ with $\sqrt n\,(p_n-p_c)\to y\in\mathbb R$.
+\begin{enumerate}
+\item $\P_G(f=1)\to\Phi(y/\kappa)$ in probability, where $\Phi$ is the standard normal distribution function and $\kappa\in(0,\infty)$ depends on $d$ and $k$ only.
+\item There is a function $c_y$ on $[0,1]$, which depends on $d$, $k$ and $y$ only, such that $\operatorname{Corr}_G(f(\omega),f(\omega^\varepsilon))\to c_y(\varepsilon)$ in probability for each $\varepsilon$.
+\item $c_y(\varepsilon)>0$ for $\varepsilon<1$, and $c_y(\varepsilon)\to1$ as $\varepsilon\to0$.
+\end{enumerate}
+The same holds with $c_0$ in~\textup{(2)} if $p_n$ is replaced by the critical density $p_G=p_c(G,k)$ of the graph, or by the density at which the average of $\P_G(f=1)$ over the graph is $\frac12$. We have
+$c_0(\varepsilon)=\frac2\pi\arcsin\rho(\varepsilon)$ for a function $\rho$ which is described in Section~\ref{sec:proof}.
+\end{theorem}
+
+So the answer to Question 1.4(a) is yes, with any $\delta<c_0(\varepsilon)$, and the answer to Question 1.4(b) is yes, in the stronger form in which the probability over the graph tends to $1$. Proposition~\ref{prop:rate} gives the rate $1-c_y(\varepsilon)\le C\varepsilon^{1/8}$.
+
+For $G^*(n,d)$, and on average over the graph, part (1) is known. Janson and Luczak~\cite{JL08} proved central limit theorems for the $k$-core of a random multigraph near its threshold, and Janson~\cite[Theorem 5.6]{Jan09} deduced from them the normal limit for the number of seeds needed to infect all of
+$G^*(n,d)$, which implies the averaged form of (1). Janson expects the same for $G_{n,d}$, but writes that technical difficulties have prevented a proof. Part (1) for a fixed typical graph, the case of $G_{n,d}$, and the statements about noise seem to be new, and so does the following corollary, except for the average over $G^*(n,d)$. For the graph $G(n,d/n)$ with $n^{1/9}\ll d\ll n^{1/7}$ and random thresholds, Rodionov~\cite[Corollary 5.3]{Rod26} proved recently that on a typical fixed graph the probability of a macroscopic cascade follows a normal distribution function of the number of seeds.
+
+\begin{corollary}\label{cor:number}
+Let $2\le k\le d-2$. Infect the vertices of $G=G_{n,d}$ or $G^*(n,d)$ from outside, one after the other in uniform random order, and let $M$ be the number that is needed until the $k$-neighbour rule infects all others (vertices that the rule has infected before their turn are counted too). Then the conditional law of
+$(M-np_c)/\sqrt n$ given $G$ converges weakly, in probability, to a normal law with mean $0$ and variance $\kappa^2-p_c(1-p_c)$. For $G^*(n,d)$, on average over the graph, this is~\cite[Theorem 5.6]{Jan09}. That theorem includes the statement that the variance of the limit is positive, so $\kappa^2>p_c(1-p_c)$.
+\end{corollary}
+
+\begin{proof}
+For given $G$ the first $K$ vertices are a set of seeds of density $p$ if $K$ is binomial with parameters $n$ and $p$ and independent of $M$. So $\P_G(f=1)=\P_G(M\le K)$. The variables $K$ for $p=p_c$ and for $p=p_c+y/\sqrt n$ can be coupled so that they differ by $y\sqrt n+o_{\P}(\sqrt n)$. So Theorem~\ref{thm:stable}(1), applied for a countable dense set of $y$, shows that at $p=p_c$ the conditional law of $(M-K)/\sqrt n$ converges to the normal law with mean $0$ and variance $\kappa^2$, in probability.
+Given $G$, $M$ and $K$ are independent, and $(K-np_c)/\sqrt n$ has a normal limit with variance $p_c(1-p_c)$. We divide the characteristic functions, whose limits have no zeros, at each point of a countable dense set. The laws of $(M-np_c)/\sqrt n$ are tight, since those of the other two variables are.
+\end{proof}
+
+\subsection*{Noise sensitive examples}
+
+\begin{theorem}\label{thm:sens}
+\begin{enumerate}
+\item Let $G_n$ be the cycle of length $n$ with an edge between any two vertices at distance $1$ or $2$, and $k=2$. Then $p_c(G_n,2)\to0$, and for every $\varepsilon\in[0,1]$
+\[ \operatorname{Corr}(f(\omega),f(\omega^\varepsilon))\to2^{(1-\varepsilon)^2}-1 . \]
+So the sequence is noise stable.
+\item Let $G_m$ be the product $C_m\,\square\,K_s$ of a cycle and a complete graph, with $s=\lceil\log_2m\rceil$, and $k=3$. Then $p_c(G_m,3)\to\frac12$ and the sequence is noise sensitive.
+\item There are connected $16$-regular Cayley graphs $G_m$ with $|G_m|\to\infty$ such that $p_c(G_m,3)$ tends to a limit in $(0,1)$ and the sequence is noise sensitive for $k=3$.
+\item Let $2\le k\le d-2$. There are connected $d$-regular graphs $G_m$ with $|G_m|\to\infty$ such that $p_c(G_m,k)$ tends to a limit in $(0,1)$ and the sequence is noise sensitive. Their edge Cheeger constants are bounded away from $0$.
+\item If also $d\ge2k+1$, then for every $p_\infty\in(0,1)$ the graphs in \textup{(4)} can be chosen with $p_c(G_m,k)\to p_\infty$.
+\end{enumerate}
+\end{theorem}
+
+Part (1) contradicts the first half of Question 1.3 and parts (2) to (5) contradict the second half. The graphs in (1) and (2) are Cayley graphs, so both halves also fail for vertex-transitive graphs, and by (1) and (3) for vertex-transitive graphs of bounded degree with $k\le d-2$.
+
+In Remark 2.5 of~\cite{BP15} it is conjectured that complete infection is noise insensitive on $d$-regular expanders with $d<2k+h_E$, where
+\[ h_E=\min\bigl\{|\partial_ES|/|S|:\ 0<|S|\le|V|/2\bigr\} \]
+is the edge Cheeger constant and $\partial_ES$ the set of edges that leave $S$. If $k+2\le d\le2k$, for example if $d=4$ and $k=2$, the graphs in (4) contradict this conjecture. For the same $d$ and $k$ the random regular graph is noise stable, by Theorem~\ref{thm:stable}. So for bounded degree expanders the parameters $d$ and $k$ do not decide the matter.
+
+It is shown in the same remark that if $d<2k+h_E$ then every set of vertices whose states witness complete infection contains a positive proportion of the graph, so that no algorithm which determines $f$ has small revealment in the sense of Schramm and Steif~\cite{SS10}. So the graphs in (4) with $d\le2k$ also give noise sensitive monotone functions for which the method of~\cite{SS10} is not available. Other functions of this kind are known; see~\cite[Section VIII.6]{GS14}.
+
+\subsection*{Method}
+For Theorem~\ref{thm:stable} we show that a large but fixed number $l$ of rounds of the process already decides the outcome, up to an error that tends to $0$ as $l\to\infty$, uniformly in large $n$. After $l$ rounds the infection has come within $O(1/l)$ of its bottleneck. The part of the matching that has not been seen is uniform, and only a proportion $O(1/l)$ of it is used before the bottleneck is passed. So it adds fluctuations of order $\sqrt{n/l}$ only, while the natural scale is $\sqrt n$. The state after $l$ rounds is a sum of local terms, and for such sums the randomness of the graph does not matter. The bottleneck is followed with the exponential clocks of Janson and Luczak~\cite{JL07}. Remark 3.4 of~\cite{BP15} explains why a martingale argument in which the graph is revealed edge by edge does not give the concentration over the graph. Here it is not needed, since only the first $l$ rounds are compared for a fixed graph.
+
+The examples in parts (2) to (5) of Theorem~\ref{thm:sens} are built on sets which cannot be infected from outside. If a vertex set of $s$ vertices is such that each of its vertices has fewer than $k$ neighbours outside, and none of them is a seed, then it is never infected. We put about $q^{-s}$ disjoint sets of this kind into the graph, where $q$ is the probability that a vertex is not a seed, and arrange the other edges so that nothing else can prevent complete infection. The outcome is then the dual of the Tribes function, and a set without seeds does not survive the noise. In (4) each set carries a $(d-k+1)$-regular graph and the other edges form a random $(k-1)$-regular graph. In (5) the other edges lead to a much larger graph, which is infected at every fixed density.
+
+Sections~\ref{sec:mean} to~\ref{sec:rate} contain the proof of Theorem~\ref{thm:stable} and the rate, and Sections~\ref{sec:tribes} to~\ref{sec:expanders} the proof of Theorem~\ref{thm:sens}. Open problems are in Section~\ref{sec:open}, and the notation is collected in Appendix~\ref{app:notation}.
+
+The probability that $G^*(n,d)$ is simple has a positive limit, and conditioned on this it is $G_{n,d}$~\cite{Bol80}. So convergence in probability to a constant passes from $G^*(n,d)$ to $G_{n,d}$, and in the proof of Theorem~\ref{thm:stable} we may take $G=G^*(n,d)$.
+
+\section{The mean curve}\label{sec:mean}
+Put $r=d-k\ge2$, so $g(z)=P(\mathrm{Bin}(d-1,z)\ge r)$, and $B_p(z)=z^2-(1-p)z\,g(z)$.
+
+\begin{lemma}\label{lem:mean}
+There is exactly one $z_*\in(0,1]$ where $z/g(z)$ is minimal, and $z_*<1$. We have $B_{p_c}(z_*)=B_{p_c}'(z_*)=0$, $B_{p_c}''(z_*)>0$, and $B_{p_c}>0$ on $(0,1]\setminus\{z_*\}$.
+\end{lemma}
+
+\begin{proof}
+Let $\psi=g/z$ and $m=zg'-g=z^2\psi'$. Then $m(0)=0$ and $m'=zg''$. As $g'$ is a constant times $z^{r-1}(1-z)^{d-1-r}$, with $r-1\ge1$ and $d-1-r=k-1\ge1$, $g''$ is positive on $(0,z_i)$ and negative on $(z_i,1)$ with $z_i=(r-1)/(d-2)$. Also $m(1)=g'(1)-g(1)=-1$. So $m$ increases from 0, then decreases to $-1$, and has one zero $z_*$ in $(0,1)$, with $z_*>z_i$. Hence $\psi$ has its only maximum at $z_*$, and $\psi''(z_*)=m'(z_*)/z_*^2=g''(z_*)/z_*<0$. Now $B_{p_c}=z^2(1-(1-p_c)\psi)$ and $(1-p_c)\psi(z_*)=1$.
+\end{proof}
+
+Define $z_0=1-p_c$ and $z_{j+1}=(1-p_c)g(z_j)$. Since $1-p_c=z_*/g(z_*)>z_*$, and $(1-p_c)g(z)<z$ for $z\ne z_*$ with $g$ increasing, $z_j$ decreases strictly to $z_*$. Put $s_l=z_*/z_{l-1}<1$ and $t_l=\log(1/s_l)$. Then $t_l\to0$ as $l\to\infty$.
+
+
+For $d=4$ and $k=2$ we have $g(z)=3z^2-2z^3$, $p_c=\frac19$, $z_*=\frac34$ and $B_{p_c}(z)=z^2\bigl(1-\frac43z\bigr)^2$. Figure~\ref{fig:curve} shows this curve.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=9cm,y=30cm]
+\draw[->] (0,0)--(1.05,0) node[right] {$z$};
+\draw[->] (0,0)--(0,0.125) node[above] {$B_{p_c}(z)$};
+\draw[thick,domain=0:1,samples=120,smooth] plot (\x,{\x*\x*(1-4*\x/3)*(1-4*\x/3)});
+\foreach \z/\t in {0.75/{z_*},0.8404/{z_2\ },0.8889/{\ z_0}} \draw (\z,0.0015)--(\z,-0.0015) node[below] {$\t$};
+\draw (0.8584,0.0015)--(0.8584,-0.0015);
+\draw (1,0.0015)--(1,-0.0015) node[below] {$1$};
+\end{tikzpicture}
+\caption{The mean curve at the critical density for $d=4$, $k=2$. The process moves from the right to the left. The marks are $z_*=0.75$, $z_2\approx0.840$, $z_1\approx0.858$ and $z_0\approx0.889$. The infection stops if the random curve near $z_*$ is below $0$.}
+\label{fig:curve}
+\end{figure}
+
+\section{The first \texorpdfstring{$l$}{l} rounds}\label{sec:rounds}
+Let $I_0$ be the seed set and $I_{j+1}$ the set $I_j$ together with the vertices having at least $k$ half-edges matched into $I_j$. Fix $l\ge1$. Let $\mathcal F_l$ be the information consisting of $I_0$ and of all matched pairs with at least one end in $I_{l-1}$. It determines $I_l$. A half-edge is \emph{free} if it is in none of these pairs. Let
+\begin{itemize}
+\item $N$ be the number of free half-edges,
+\item $u_j$, $0\le j<k$, be the number of vertices outside $I_l$ with exactly $j$ half-edges matched into $I_{l-1}$; such a vertex has $d-j$ free half-edges.
+\end{itemize}
+Free half-edges sit at vertices outside $I_{l-1}$. Given $\mathcal F_l$, the free half-edges are matched uniformly at random among themselves: the rounds can be explored by revealing the partners of the half-edges of $I_0$, then of $I_1\setminus I_0$, up to $I_{l-1}\setminus I_{l-2}$, and nothing else is looked at.
+
+For $s\in[0,1]$ let
+\[
+h_j(s)=(d-j)\,s\,P(\mathrm{Bin}(d-j-1,1-s)\le k-j-1),
+\]
+\[
+a(s)=\frac1n\Big(Ns^2-\sum_{j<k}u_jh_j(s)\Big),\qquad \Lambda_l=\sqrt n\,a(s_l).
+\]
+Here $s_l$ is the constant of Section~\ref{sec:mean}, computed at $p_c$ also when the seeds have density $p_n$.
+
+\begin{lemma}\label{lem:tree}
+Let the seeds have density $p$, and define $z_j(p)$ by $z_0(p)=1-p$, $z_{j+1}(p)=(1-p)g(z_j(p))$. For fixed $l$ there are constants $\bar N(p)$, $\bar u_j(p)$ with $E N=n\bar N(p)+O(1)$, $E u_j=n\bar u_j(p)+O(1)$, uniformly in $p$, and
+\begin{equation}\label{eq:tree}
+\bar N(p)s^2-\sum_j\bar u_j(p)h_j(s)=d\,B_p\big(z_{l-1}(p)\,s\big).
+\end{equation}
+
+\end{lemma}
+
+\begin{proof}
+$N$ and $u_j$ are sums over vertices of functions of the ball of radius $l+1$ and the seeds in it. The expected number of vertices whose ball of this radius is not a tree is $O(1)$. So the constants are the values on the infinite $d$-regular tree. For a vertex $x$ of the tree and a neighbour $w$, let $x\in I_j^{(w)}$ mean that $x$ is infected within $j$ rounds when $w$ is never infected. By the tree recursion $P(x\notin I_j^{(w)})=z_j(p)$. For an edge $xw$, neither end is in $I_{l-1}$ if and only if $x\notin I^{(w)}_{l-1}$ and $w\notin I^{(x)}_{l-1}$, and these are independent. So $\bar N=dz_{l-1}^2$. Next, $x\notin I_l$ if and only if $x$ is not a seed and at most $k-1$ neighbours $w$ lie in $I^{(x)}_{l-1}$, and for $x\notin I_l$ a neighbour is in $I_{l-1}$ if and only if it is in $I_{l-1}^{(x)}$. The neighbours are independent, each outside with probability $z_{l-1}$. The quantity $h_j(s)$ is the expected number of surviving half-edges, counted only if fewer than $k-j$ die, when each of $d-j$ half-edges survives with probability $s$. Hence $\sum_j\bar u_jh_j(s)$ is the expected number of surviving half-edges at $x$, counted only if $x$ is not a seed and fewer than $k$ are lost, when each survives with probability $z=z_{l-1}s$. This is $(1-p)dz\,g(z)$.
+\end{proof}
+
+At $p=p_c$ the right side of \eqref{eq:tree} vanishes at $s=s_l$ to second order and is positive at other $s\in(0,1]$.
+
+\begin{lemma}\label{lem:clt}
+Fix $l$ and let $\sqrt n(p_n-p_c)\to y$. Put $\alpha=d\,z_*g(z_*)$.
+
+\begin{enumerate}
+\item $\Lambda_l$ converges in law to $\mathcal N(\alpha y,v_l)$, and the conditional law of $\Lambda_l$ given $G$ converges weakly in probability to the same law.
+\item The conditional law of $(\Lambda_l(\omega),\Lambda_l(\omega^\varepsilon))$ given $G$ converges weakly in probability to the bivariate normal law with these margins and covariance $v_l\rho_l(\varepsilon)$, where $\rho_l(\varepsilon)=\sum_{j\ge1}w_{l,j}(1-\varepsilon)^j$ is a finite sum with $w_{l,j}\ge0$, $\sum_jw_{l,j}=1$ and $v_lw_{l,1}\ge p_c(1-p_c)\alpha^2$. In particular $v_l\ge p_c(1-p_c)\alpha^2>0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $\sqrt n\Lambda_l=\sum_x\phi(x)$, with $\phi(x)$ a bounded function of the ball of radius $R=l+1$ around $x$ and its seeds. With probability tending to one all but $\log n$ vertices have a tree as their ball of radius $4R$. On such graphs $E_G\sum_x\phi(x)=n\,d\,B_{p_n}(z_{l-1}(p_n)s_l)+O(\log n)$. As a function of $p$, $d\,B_p(z_{l-1}(p)s_l)$ is 0 at $p_c$ and its derivative there is $d\,z_*g(z_*)+d\,B'_{p_c}(z_*)\,z_{l-1}'(p_c)s_l=\alpha$, because $B'_{p_c}(z_*)=0$. So the conditional mean of $\Lambda_l$ tends to $\alpha y$.
+
+The conditional covariance of $\phi(x)(\omega)$ and $\phi(x')(\omega^\varepsilon)$ is zero unless $x,x'$ are within distance $2R$, and for all but $O(\log n)$ vertices $x$ the sum over $x'$ is the value $C_l(\varepsilon)$ on the tree. So the conditional covariance of $\Lambda_l(\omega)$ and $\Lambda_l(\omega^\varepsilon)$ tends to $C_l(\varepsilon)$, and we put $v_l=C_l(0)$. (The covariance on the tree at density $p$ is a polynomial in $p$, so using $p_n$ in place of $p_c$ makes no difference in the limit.) For any real $a,b$ the variables $a\phi(x)(\omega)+b\phi(x)(\omega^\varepsilon)$ have a dependency graph of bounded degree given $G$, so the normal limit follows from the central limit theorem of Baldi and Rinott~\cite{BR89} for such sums (it is trivial if the variance tends to 0).
+
+For a fixed graph expand $\Lambda_l$ in the orthonormal product basis of the seed variables. Resampling multiplies the part of degree $j$ by $(1-\varepsilon)^j$. The degrees that occur are at most the number of vertices in a ball of radius $R$. So the covariance is a polynomial in $1-\varepsilon$ with nonnegative coefficients of bounded degree and no constant term, and the limit $C_l$ is of the same kind. By Cauchy--Schwarz against $(\sum_x1_{x\in I_0}-np)/\sqrt{np(1-p)}$, the part of degree one has squared norm at least
+\[
+p(1-p)\Big(\frac1{\sqrt n}\frac{d}{dp}E_G\Lambda_l\Big)^2.
+\]
+$n^{-1/2}E_G\Lambda_l$ is a polynomial in $p$ of bounded degree, and it converges, uniformly on $[0,1]$, to $dB_p(z_{l-1}(p)s_l)$. By Markov's inequality for derivatives of polynomials the derivatives converge too, and the bound tends to $p_c(1-p_c)\alpha^2$.
+
+The statement without conditioning follows from the conditional one.
+\end{proof}
+
+The lower bound for $v_l$ does not depend on $l$. This is used in Section~\ref{sec:dec}.
+
+\section{The rest of the exploration}\label{sec:expl}
+Given $\mathcal F_l$, match the free half-edges one pair at a time, as Janson and Luczak~\cite{JL07} do for the $k$-core. A half-edge at a vertex not yet infected is called \emph{heavy}; the other free half-edges are \emph{light}. Give every free half-edge an independent clock with an exponential law of mean 1. Whenever a light half-edge has to be removed, take the one with the smallest label, for a labelling fixed in advance, so that the choice does not look at the clocks. At time 0 remove one light half-edge. Each time a clock rings among the half-edges still present, this half-edge is the partner of the light one removed last; remove it. If it was heavy, its vertex has one more half-edge matched to an infected vertex, and if there are now $k$ of these, its remaining half-edges become light. Then remove one light half-edge, and wait again. If no light half-edge is present when one has to be removed, stop. The set of vertices that are not infected at this time is then the set of vertices that are never infected.
+
+Let $L(t)$ be the number of half-edges present at time $t$, just after the removal of a light one, and $H(t)$ the number of heavy ones. To avoid the stopping rule, extend both as follows. $L$ is the Markov process with $L(0)=N-1$ and jumps $L\to L-2$ at rate $\max(L,0)$. $H$ is computed from the clocks of the half-edges that are heavy at time 0, each dying when its own clock rings; a vertex with $d-j$ free half-edges at time 0 contributes its surviving half-edges as long as fewer than $k-j$ of them have died. The two are coupled so that they agree with the exploration up to the time $T$ at which it stops, and after $T$ the process $L$ continues with fresh randomness. Lemma~\ref{lem:expl} below uses only the law of $L$ and the law of the numbers behind $H$, each on its own. The time $T$ is the first $t$ with $L(t)-H(t)<0$. Put $A(t)=L(t)-H(t)$.
+
+\begin{lemma}\label{lem:expl}
+There is a constant $C$, depending on $d$ only, such that for all $l\ge1$, all $\tau>0$ with $\tau\le1$, and all $n$,
+\[
+E\Big[\sup_{t\le\tau}|A(t)-n\,a(e^{-t})|^2\,\Big|\,\mathcal F_l\Big]\le C(n\tau+1).
+\]
+For every fixed $\tau$ the left side is at most $C_\tau n$.
+\end{lemma}
+
+\begin{proof}
+Let $L^+=\max(L,0)$. $L^+(t)-L^+(0)+2\int_0^tL^+\,du$ is a martingale up to an error at most $1$ in total, coming from the last jump, with quadratic variation at most $4$ times the number of jumps. The number of jumps up to $\tau$ has mean at most $dn\tau$. By Doob's inequality the square of the supremum of this martingale up to $\tau$ has mean at most $C n\tau$. Comparison with $\ell'=-2\ell$, $\ell(0)=N$, and Gronwall's inequality give the bound for $L(t)-Ne^{-2t}$.
+
+For $0\le j\le i<k$ let $V_{ji}(t)$ be the number of vertices with $j$ half-edges matched into $I_{l-1}$, not in $I_l$, that have lost $i-j$ half-edges by time $t$. The vector $V=(V_{ji})$ is a Markov chain in which each vertex moves from $(j,i)$ to $(j,i+1)$, or leaves, at rate $d-i$. So $V(t)-V(0)-\int_0^tQV\,du$ is a martingale for a constant matrix $Q$, with at most $dn\tau$ expected jumps of bounded size up to $\tau$. Doob and Gronwall again bound $E\sup_{t\le\tau}|V(t)-E V(t)|^2$ by $Cn\tau$. Finally $H=\sum(d-i)V_{ji}$ and $EH(t)=\sum_ju_jh_j(e^{-t})$.
+\end{proof}
+
+\begin{lemma}\label{lem:small}
+There is $\eta_0>0$, depending on $d$, such that with probability tending to one $G^*(n,d)$ has no nonempty vertex set $S$ with $|S|\le\eta_0n$ in which every vertex has at least 3 half-edges matched inside $S$.
+\end{lemma}
+
+\begin{proof}
+If $|S|=m$, the set of half-edges of $S$ that are matched inside $S$ contains at least $\mu=\lceil3m/2\rceil$ pairs. The expected number of pairs consisting of such a set $S$ and $\mu$ matched pairs inside it is at most
+\[
+\binom nm\binom{dm}{2\mu}(2\mu-1)!!\,\prod_{i<\mu}\frac1{dn-2i-1}\le\Big(\frac{en}m\Big)^m2^{dm}\Big(\frac{C_dm}{n}\Big)^{\mu}\le\Big(C_d'\sqrt{m/n}\Big)^m .
+\]
+The sum over $1\le m\le\eta_0n$ tends to 0 if $\eta_0$ is small.
+\end{proof}
+
+\section{The outcome is decided by the first \texorpdfstring{$l$}{l} rounds}\label{sec:dec}
+\begin{proposition}\label{prop:dec}
+Let $\sqrt n(p_n-p_c)\to y$. Then
+\[
+\eta_l:=\limsup_{n\to\infty}P\big(f\ne1\{\Lambda_l>0\}\big)\to0\qquad(l\to\infty).
+\]
+
+\end{proposition}
+
+\begin{proof}
+Fix $l$, $\theta\in(0,1)$ and $\delta\in(0,1/2)$ with $\delta<s_l/2$. By the argument of Lemma~\ref{lem:clt} applied to each coefficient, $N=n\bar N(p_c)+O_{\P}(\sqrt n)$ and $u_j=n\bar u_j(p_c)+O_{\P}(\sqrt n)$. So by \eqref{eq:tree}
+\begin{equation}\label{eq:quad}
+n\,a(s)=n\,d\,B_{p_c}(z_{l-1}s)+\sqrt n\,Z(s),
+\end{equation}
+where $Z$ is a random polynomial of bounded degree whose coefficients are $O_{\P}(1)$ as $n\to\infty$, and $Z(s_l)=\Lambda_l$. By Lemma~\ref{lem:mean} there is $b>0$, depending on $l$, with $d\,B_{p_c}(z_{l-1}s)\ge b(s-s_l)^2$ for $s$ in $J=[s_l-\delta,1]$. So for $s\in J$
+\begin{equation}\label{eq:low}
+n\,a(s)\ge\sqrt n\Lambda_l-\sqrt n\,|s-s_l|\,O_{\P}(1)+bn(s-s_l)^2\ge\sqrt n\,\Lambda_l-O_{\P}(1).
+\end{equation}
+
+\emph{Case $\Lambda_l>\theta$.} For $s\in J$, \eqref{eq:low} gives $na(s)\ge\theta\sqrt n-O_{\P}(1)$. Times $t$ with $e^{-t}\in J$ are at most $\tau=\log(1/(s_l-\delta))$. By Lemma~\ref{lem:expl} and Chebyshev's inequality, outside an event of probability at most $4C\tau/\theta^2+o(1)$ we have $A(t)>\frac12\theta\sqrt n-O_{\P}(1)>0$ for all these $t$. (If $\tau>1$, which can happen for small $l$ only, use the second part of Lemma~\ref{lem:expl}; we shall let $l\to\infty$.) For $s\in[\delta',s_l-\delta]$, with $\delta'>0$ fixed, $na(s)\ge c_{\delta'}n$ with probability tending to one, and $A(t)>0$ by the second part of Lemma~\ref{lem:expl}. So the exploration does not stop before $t'=\log(1/\delta')$. At time $t'$ every vertex that is not infected has at least $d-k+1\ge3$ surviving half-edges, so the mean of their number is at most $2^d\delta'^3n$, and with probability tending to one the number is at most $2^{d+1}\delta'^3n\le\eta_0n$ if $\delta'$ is small. The final set $S$ of uninfected vertices is contained in this set, and each of its vertices has at least $d-k+1\ge3$ half-edges matched inside $S$. By Lemma~\ref{lem:small}, $S=\emptyset$ with probability tending to one, which means $f=1$.
+
+\emph{Case $\Lambda_l<-\theta$.} At $t=t_l$ we have $na(s_l)=\sqrt n\Lambda_l<-\theta\sqrt n$. By Lemma~\ref{lem:expl}, outside an event of probability at most $Ct_l/\theta^2+o(1)$, $A(t_l)<0$. So $T\le t_l$. We have $H(t_l)=\sum_ju_jh_j(s_l)+O_{\P}(\sqrt n)$, and by \eqref{eq:tree} the sum is $n(dz_*^2+o_{\P}(1))$, because $B_{p_c}(z_*)=0$. As $H$ is nonincreasing, $H(T)>0$ with probability tending to one. So the exploration stops while there are still heavy half-edges, that is, vertices which are never infected, and $f=0$.
+
+The two cases are disjoint and both bounds are conditional on $\mathcal F_l$, so the larger of the two bounds the total error on $|\Lambda_l|>\theta$. Now let $n\to\infty$, then $\delta\to0$. As $\tau\to t_l$,
+\[
+\eta_l\le\frac{4Ct_l}{\theta^2}+\lim_{n}P(|\Lambda_l|\le\theta)\le\frac{4Ct_l}{\theta^2}+\frac{2\theta}{\sqrt{2\pi v_l}}.
+\]
+By Lemma~\ref{lem:clt}, $v_l$ is bounded below by a positive constant that does not depend on $l$. Take $\theta=t_l^{1/3}$. Then $\eta_l=O(t_l^{1/3})\to0$.
+\end{proof}
+
+The bound for $\eta_l$ does not depend on $y$, since the density of a normal law is largest at its mean.
+
+\section{Proof of Theorem \ref{thm:stable}}\label{sec:proof}
+\medskip\noindent\textit{The variances $v_l$ are bounded.} Let $l_0$ be such that $\eta_l\le1/8$ for all $l\ge l_0$ and all $y$. By Lemma~\ref{lem:clt}, $\lim_nP(\Lambda_{l}>0)=\Phi(\alpha y/\sqrt{v_{l}})$. Choose $y$ with $\Phi(\alpha y/\sqrt{v_{l_0}})\ge7/8$. Then for this $y$ and large $n$ we have $P(f=1)\ge3/4-o(1)$, and so $\Phi(\alpha y/\sqrt{v_l})\ge5/8$ for all $l\ge l_0$. This bounds $v_l$ from above.
+
+\medskip\noindent\textit{Part (1).} For fixed $y$ and $l,l'\ge l_0$, $|\Phi(\alpha y/\sqrt{v_l})-\Phi(\alpha y/\sqrt{v_{l'}})|\le\eta_l+\eta_{l'}$. So $v_l$ converges, to some $v\in[p_c(1-p_c)\alpha^2,\infty)$. Put $\kappa=\sqrt v/\alpha$. By Markov's inequality over graphs, $P_G(f\ne1\{\Lambda_l>0\})\le\sqrt{2\eta_l}+1/l$ with probability at least $1-\sqrt{2\eta_l}-1/l-o(1)$, and by Lemma~\ref{lem:clt} $P_G(\Lambda_l>0)\to\Phi(\alpha y/\sqrt{v_l})$ in probability. Let $n\to\infty$ and then $l\to\infty$.
+
+\medskip\noindent\textit{Part (2).} Let $c_{l,y}(\varepsilon)$ be the correlation of $1\{X>0\}$ and $1\{X'>0\}$, where $(X,X')$ has the limit law of Lemma~\ref{lem:clt}. The boundary has probability 0 for this law, so $\mathrm{Corr}_G(1\{\Lambda_l(\omega)>0\},1\{\Lambda_l(\omega^\varepsilon)>0\})\to c_{l,y}(\varepsilon)$ in probability. As $\omega^\varepsilon$ has the law of $\omega$, replacing the two indicators by $f(\omega)$ and $f(\omega^\varepsilon)$ changes each of $E_G[ff^\varepsilon]$ and $E_Gf$ by at most $2P_G(f\ne1\{\Lambda_l>0\})$, and the variances stay away from 0 by part~(1). So with probability at least $1-\xi_l-o(1)$ the two correlations differ by at most $\xi_l$, with $\xi_l\to0$ independent of $\varepsilon$. It follows that $c_{l,y}(\varepsilon)$ is a Cauchy sequence in $l$, uniformly in $\varepsilon$, with a limit $c_y(\varepsilon)$, and that part~(2) holds.
+
+\medskip\noindent\textit{Part (3).} For fixed $l$, $\rho_l(\varepsilon)\to1$ as $\varepsilon\to0$, so $c_{l,y}(\varepsilon)\to1$. By the uniform convergence $c_y(\varepsilon)\to1$. For positivity, $\rho_l(\varepsilon)\ge(1-\varepsilon)w_{l,1}\ge(1-\varepsilon)p_c(1-p_c)\alpha^2/v_l$, which for $l\ge l_0$ is bounded below by a constant times $1-\varepsilon$. The correlation of the two indicators is an increasing function of the correlation of the Gaussian pair (Slepian's inequality~\cite{Sle62}), equal to 0 when that is 0, and it is continuous in this correlation and in the threshold. The thresholds $\alpha y/\sqrt{v_l}$ converge to $y/\kappa$. So $c_y(\varepsilon)>0$ for $\varepsilon<1$.
+
+\medskip\noindent\textit{The density $p_G$.} $P_G(f=1)$ is increasing in $p$ and by part~(1) tends to $\Phi(y/\kappa)$ at $p_c+y/\sqrt n$, so $\sqrt n(p_G-p_c)\to0$ in probability. The same argument for the averaged probability gives $\sqrt n(\hat p_n-p_c)\to0$ for the averaged critical density $\hat p_n$ of either model, and then part~(2) applies with $y=0$. For $|p-p_c|\le\beta/\sqrt n$ the seeds at densities $p$ and $p_c$ can be coupled, together with their resampled versions, monotonically. If $p>p_c$, $f$ can only increase, and the probability that it changes is $P_{G,p}(f=1)-P_{G,p_c}(f=1)$, which is at most $\Phi(\beta/\kappa)-\Phi(0)+o_{\P}(1)$; the same holds below $p_c$. Let $\beta\to0$. So the correlation at $p_G$ has the same limit as at $p_c$. For $y=0$, $c_{l,0}(\varepsilon)=\frac2\pi\arcsin\rho_l(\varepsilon)$, so $\rho_l$ converges to a function $\rho$ and $c_0=\frac2\pi\arcsin\rho$.\hfill$\square$
+
+\section{A rate}\label{sec:rate}
+\begin{proposition}\label{prop:rate}
+For every $y$ there is a constant $C$ with $1-c_y(\varepsilon)\le C\varepsilon^{1/8}$ for $0\le\varepsilon\le1$.
+\end{proposition}
+
+\begin{proof}
+In this proof $C$ is a constant that may depend on $d,k,y$ but not on $l$, $\varepsilon$ or $n$.
+
+\emph{Step 1: $t_l\le C/l$.} Let $\varphi(z)=(1-p_c)g(z)$. By Lemma~\ref{lem:mean}, $z-\varphi(z)=B_{p_c}(z)/z\ge b_0(z-z_*)^2$ on $[z_*,1]$ with some $b_0>0$. So $x_j=z_j-z_*$ satisfies $x_{j+1}\le x_j-b_0x_j^2$, hence $1/x_{j+1}\ge1/x_j+b_0$ and $x_j\le1/(b_0j)$ for $j\ge1$.
+
+\emph{Step 2: $\eta_l\le C\sqrt{t_l}\le Cl^{-1/2}$ for large $l$.} In the proof of Proposition~\ref{prop:dec} the probability of a wrong outcome was bounded on $|\Lambda_l|>\theta$ by a multiple of $\tau/\theta^2$. Lemma~\ref{lem:expl} holds conditionally on $\mathcal F_l$, and $\Lambda_l$ is a function of $\mathcal F_l$. So the same argument, with $|\Lambda_l|$ in place of $\theta$, bounds the conditional probability of a wrong outcome given $\mathcal F_l$ by $\min(1,4C\tau/\Lambda_l^2)$ on $|\Lambda_l|>\theta$. The remaining exceptional events (the middle range of $s$, the count at time $t'$, Lemma~\ref{lem:small}) have probabilities tending to 0 as $n\to\infty$; they are added after integrating over $\Lambda_l$. Let $n\to\infty$, then $\delta\to0$ and $\theta\to0$. As the limit law of $\Lambda_l$ has a density bounded by a constant independent of $l$,
+\[
+\eta_l\le C\int_{\mathbb R}\min(1,4Ct_l/\lambda^2)\,d\lambda\le C\sqrt{t_l}.
+\]
+
+\emph{Step 3: $1-\rho_l(\varepsilon)\le C\varepsilon l^3$.} We have $1-\rho_l(\varepsilon)=\sum_jw_{l,j}(1-(1-\varepsilon)^j)\le\varepsilon\sum_jjw_{l,j}$. For a function $F$ of independent Bernoulli($p$) variables, the sum over $j$ of $j$ times the squared norm of its part of degree $j$ is $p(1-p)\sum_xE(D_xF)^2$, where $D_xF$ is the change of $F$ when the state of $x$ is switched from no seed to seed. So, passing to the limit,
+\[
+v_l\sum_jjw_{l,j}=p_c(1-p_c)E(D_o\Sigma)^2,
+\]
+where $o$ is a vertex of the $d$-regular tree and $\Sigma=\sum_x\phi(x)$; the change of the sum is a finite sum. Making $o$ a seed changes $\phi(x)$ only if it changes the membership of $x$ or of a neighbour of $x$ in $I_{l-1}$ or in $I_l$, and $|\phi|\le C$. So $|D_o\Sigma|\le C(W^{(l-1)}+W^{(l)})$, where $W^{(j)}$ is the number of vertices whose membership in $I_j$ changes.
+
+Let $x$ have distance $m\ge1$ from $o$, with path $o=x_0,x_1,\dots,x_m=x$. If the membership of $x_m$ in $I_j$ changes, then $m\le j$, the membership of $x_{m-1}$ in $I_{j-1}^{(x_m)}$ changes, $x_m$ is not a seed, and exactly $k-1$ of the $d-1$ other neighbours $w$ of $x_m$ are in $I_{j-1}^{(x_m)}$. We apply this again to $x_{m-1}$, with $x_m$ held uninfected and $j-1$ in place of $j$, and so on down the path. For $i<m$ the vertex $x_i$ is considered with $x_{i+1}$ held uninfected, so it has $d-2$ further neighbours off the path. Let
+\[
+\beta_i=(1-p_c)\,P(\mathrm{Bin}(d-2,1-z_i)=k-1),\qquad (d-1)\beta_i=(1-p_c)g'(z_i)=\varphi'(z_i).
+\]
+The events at different $i$ concern disjoint branches and are independent. So for $m\ge2$ the probability that $x$ changes is at most $\prod_{i=1}^{m-1}\beta_{j-m+i-1}$, and the expected number of changed vertices at distance $m$ is at most $d\,(d-1)^{m-1}\prod\beta\le d\prod\varphi'(z_{i'})$ over $m-1$ indices $i'\ge0$. Now $\varphi'(z_*)=1$, because $B_{p_c}'(z_*)=0$, and $\varphi'$ decreases on $[z_*,1]$, because $g''<0$ there (Lemma~\ref{lem:mean}). So every factor is at most 1, and the expected number is at most $d$.
+
+For two vertices $x,x'$ at distances $m\le m'$ whose paths from $o$ separate after the $i$th vertex, $0\le i\le m$, both can change only if the events above hold along the common part and along both branches. For the vertices beyond the point of separation the events again concern disjoint branches, except at the separating vertex, where we drop the condition. The rounds are determined by the distance to $o$ backwards from $x$, and along the common part we keep only the events that belong to $x$. Summing over the pairs with given $i$, the expected number is at most $C$, since each of the three products times the number of paths is bounded as before, and $i$ takes at most $m+1$ values. So the expected number of pairs at distances $m,m'$ is at most $C(m+1)$, and summing over $m\le m'\le j$ gives $E(W^{(j)})^2\le C(j+1)^3$. Since $v_l$ is bounded below, Step 3 follows.
+
+\emph{Step 4.} Let $(X,X')$ have the limit law of Lemma~\ref{lem:clt}. $P(1\{X>0\}\ne1\{X'>0\})\le C\sqrt{1-\rho_l(\varepsilon)}$: if the signs differ then $|X+X'|\le|X-X'|$. The variables $X-X'$ and $X+X'$ are independent and normal with variances $2v_l(1-\rho_l)$ and $2v_l(1+\rho_l)$. So the probability is at most $CE|X-X'|/\sqrt{v_l(1+\rho_l)}$. With Step 2, the limit of $P(f\ne f^\varepsilon)$ is at most $C(l^{-1/2}+\varepsilon^{1/2}l^{3/2})$ for all large $l$. Take $l$ equal to the integer part of $\varepsilon^{-1/4}$. Since $1-c_y(\varepsilon)$ is at most a constant, depending on $y$, times this limit, the claim holds for small $\varepsilon$, and for the other $\varepsilon$ after increasing $C$.
+\end{proof}
+
+Section~\ref{sec:open} says where this argument loses.
+
+\section{Two sparse examples}\label{sec:tribes}
+In this section and the next two the letters $s$, $m$, $N$, $H$, $B$, $D$, $T$, $\delta$ and $C$ get new meanings, and $q=1-p$ is the probability that a vertex is not a seed.
+
+\subsection*{Proof of Theorem \ref{thm:sens}(1)}
+Two seeds at cyclic distance at most 4 infect everything. If the distance is 1, the next vertex on either side has both as neighbours, and so on. If it is 2 the vertex between them has both as neighbours, and if it is 3 or 4 a vertex between them is within distance 2 of both; in each case two neighbouring vertices or a pair at distance 2 results, and we are back in the first cases. If no two seeds are at distance at most 4, no vertex has two seeds as neighbours, since two neighbours of a vertex are at distance at most 4 from each other, and nothing happens. So for $n\ge9$, $f=1$ if and only if the number $X$ of pairs of seeds at distance at most 4 is positive.
+
+There are $4n$ pairs of vertices at distance at most 4. Let $4np^2\to\lambda\in(0,\infty)$. Then $EX\to\lambda$, and $X$ converges to a Poisson variable of mean $\lambda$, by the usual moment computation: two different pairs with a common vertex contribute $O(np^3)\to0$. So $p_c\sim\sqrt{\log2/(4n)}$.
+
+For the joint law of $X=X(\omega)$ and $X'=X(\omega^\varepsilon)$, call a pair of type $(1,1)$ if both its vertices are seeds in both configurations, of type $(1,0)$ if both are seeds in $\omega$ but not both in $\omega^\varepsilon$, and of type $(0,1)$ if it is the other way round. A seed of $\omega$ is a seed of $\omega^\varepsilon$ with probability $1-\varepsilon+\varepsilon p$. So the expected numbers of pairs of the three types tend to $\lambda\gamma$, $\lambda(1-\gamma)$, $\lambda(1-\gamma)$ with $\gamma=(1-\varepsilon)^2$. Two different pairs with a common vertex, of any types, need three vertices each of which is a seed in $\omega$ or in $\omega^\varepsilon$, and so contribute $O(n(2p)^3)\to0$. The same moment computation shows that the three numbers converge jointly to independent Poisson variables. Hence $P(X=X'=0)\to e^{-\lambda(2-\gamma)}$. At $p_c$ we have $\lambda=\log2$ and $P(X=0)=1/2$, so the correlation tends to $4\big(2^{\gamma-2}-\tfrac14\big)=2^\gamma-1$.\hfill$\square$
+
+\subsection*{Proof of Theorem \ref{thm:sens}(2)}
+A vertex of $G_m$ has $s-1$ neighbours in its own copy of $K_s$, called its column, and one in each of the two neighbouring columns.
+
+If a column has no seed, it never gets an infected vertex: the first one infected would have at most 2 infected neighbours. So $f=1$ implies that no column is empty. Let $p$ be such that $m(1-p)^s\to\lambda\in(0,\infty)$. Since $s=\lceil\log_2m\rceil$ this forces $p\to1/2$. We show that with probability tending to one, $f=1$ if no column is empty. The expected number of columns with at most two seeds is at most $m\,C s^2(1-p)^{s-2}=O(s^2)$. The numbers of seeds in different columns are independent, so the probability that two such columns are at distance at most 2 in the cycle is $O(m(s^2/m)^2)\to0$. Suppose there is no such pair, and no empty column. A column with at least 3 seeds is infected at once: any other vertex in it has three infected neighbours. A column with one or two seeds then has two fully infected neighbouring columns, and each of its vertices has at least $2+1$ infected neighbours. So $f=1$.
+
+Let $Y$ be the number of empty columns, which is binomial with $m$ trials and probability $\pi=(1-p)^s$, $m\pi\to\lambda$. We have shown $P(f\ne1\{Y=0\})\to0$ and so $P(f=1)\to e^{-\lambda}$. As $P_p(f=1)$ is increasing in $p$, it follows that at $p=p_c$ we have $m\pi\to\log2$, and $p_c\to1/2$.
+
+A column that is empty for $\omega$ is empty for $\omega^\varepsilon$ with probability $(1-\varepsilon p)^s\to0$. So at $p_c$
+\[
+P(Y(\omega)=Y(\omega^\varepsilon)=0)=\big(1-2\pi+\pi(1-\varepsilon p)^s\big)^m\to e^{-2\log2}=\tfrac14 .
+\]
+Since $\omega$ and $\omega^\varepsilon$ have the same law, $E[f(\omega)f(\omega^\varepsilon)]$ differs from this by at most $2P(f\ne1\{Y=0\})\to0$. Therefore it tends to $\frac14$, and the correlation tends to 0.\hfill$\square$
+
+This is the dual of the Tribes function, with the columns as tribes.
+
+\section{Forts, and a transitive example}\label{sec:forts}
+Let $G$ be $d$-regular. Following~\cite{BP15}, a \emph{fort} is a nonempty set $W$ of vertices each of which has at most $k-1$ neighbours outside $W$, that is, at least $d-k+1$ neighbours in $W$. A set is \emph{vacant} if it contains no seed. A vacant fort never gets an infected vertex. If $f=0$, the set of vertices that are never infected is a vacant fort, and so is each of its connected components. So $f=0$ if and only if there is a connected vacant fort. We write $q=1-p$.
+
+The next lemma is proved like Theorem~\ref{thm:sens}(2).
+
+\begin{lemma}\label{lem:blocks}
+Let $G_m$ be graphs containing $m$ disjoint forts $B_1,\dots,B_m$ of the same size $s$, where $m\to\infty$, $s\to\infty$ and $m=\lceil q_0^{-s}\rceil$ for a fixed $q_0\in(0,1)$. Let $q_*$ be given by $mq_*^s=1$, and suppose that at $q=q_*$ the probability that there is a connected vacant fort containing none of the $B_i$ tends to 0. Then $p_c(G_m,k)\to1-q_0$ and the sequence is noise sensitive.
+\end{lemma}
+
+\begin{proof}
+The event in the hypothesis is increasing in $q$, so its probability tends to 0 uniformly for $q\le q_*$. For such $q$, up to an event of probability $o(1)$, uniformly in $q$, $f=1$ if and only if no $B_i$ is vacant, and $P(f=1)=(1-q^s)^m+o(1)$. If $mq^s=\mu\in(0,1]$ is fixed, this tends to $e^{-\mu}$. At $q_*$ the limit is $1/e<1/2$, so for large $m$ the critical density corresponds to some $q<q_*$, where $mq^s\to\log2$, and $q\to q_0$. A vacant $B_i$ is vacant for $\omega^\varepsilon$ with probability $(1-\varepsilon p)^s\to0$. The computation at the end of Section~\ref{sec:tribes} gives $E[f(\omega)f(\omega^\varepsilon)]\to\frac14$.
+\end{proof}
+
+We also use the bound that in a graph of maximal degree $\Delta$ a vertex lies in at most $(e\Delta)^t$ connected sets of $t$ vertices~\cite{BCKL13}.
+
+\subsection*{Proof of Theorem \ref{thm:sens}(3)}
+Let $F$ be one of the Cayley graphs of $\mathrm{PSL}_2(\mathbb F_\ell)$ of Lubotzky, Phillips and Sarnak~\cite{LPS88}, of degree 14, where $\ell\equiv1$ mod 4 is a prime such that 13 is a square modulo $\ell$. It is connected, its number $s$ of vertices tends to infinity with $\ell$, and its eigenvalues other than 14 have absolute value at most $\lambda=2\sqrt{13}<7.22$. Let $q_0=(16e)^{-4}$, $m=\lceil q_0^{-s}\rceil$, $G=C_m\,\square\,F$ and $k=3$. This is a connected 16-regular Cayley graph. The layers $\{i\}\times F$ are forts of size $s$, because a vertex has two neighbours outside its layer.
+
+Let $W$ be a connected fort which contains no layer. If $W$ lies in one layer, then each vertex of $W$ has two neighbours in other layers, so all its neighbours in the layer are in $W$, and $W$ is the layer, a contradiction. So $W$ meets at least two layers. Let $V$ be the part of $W$ in one of them, and $x=|V|/s$. Each vertex of $V$ has at least 12 neighbours in $V$, so by the expander mixing bound for the number of edges in $V$, with the largest nontrivial eigenvalue,
+\[
+12\le14x+\lambda(1-x),\qquad x\ge1-\frac{2}{14-\lambda}>0.7 .
+\]
+Hence $|W|\ge1.4s$.
+
+So if there is a vacant connected fort containing no layer, there is a vacant connected set with exactly $t=\lceil1.4s\rceil$ vertices. At $q=q_*$ we have $16eq_*<1$, and the expected number of these is at most
+\[
+ms(16eq_*)^t\le s\,(16e)^{1.4s}q_*^{0.4s}\le s\,(16e)^{-0.2s}\to0,
+\]
+since $mq_*^s=1$ and $q_*\le q_0$. Lemma~\ref{lem:blocks} applies.\hfill$\square$
+
+\section{Expanders}\label{sec:expanders}
+The proofs of parts (4) and (5) of Theorem~\ref{thm:sens} use the following counting lemma.
+
+\begin{lemma}\label{lem:cycles}
+For every integer $t\ge1$ there is a $\delta>0$ with the following property. Let $n$ vertices be partitioned into cycles of length $s$, let every vertex have $t$ half-edges, and let these half-edges, together with any number of further ones, be matched uniformly at random. Then with probability tending to 1 as $s\to\infty$, uniformly in $n\ge s$ and in the number of further half-edges, for every nonempty set $S$ of at most $2n/3$ of the $n$ vertices the number of cycle edges that leave $S$ plus the number of half-edges at $S$ that are not matched to half-edges at $S$ is at least $\delta|S|$.
+\end{lemma}
+
+\begin{proof}
+Let $|S|=a$ and $\rho=a/n\le2/3$. In the cycles which are not contained in $S$ the set $S$ consists of $b$ arcs, and two cycle edges leave $S$ at each of them. So we may assume that $b\le\delta a/2$. The set $S$ is determined by the first and the last vertices of its arcs and by the cycles it contains, of which there are at most $a/s$ among $n/s$. We use $\sum_{i\le y}\binom xi\le(ex/y)^y$ for $0<y\le x$. For given $a$ and $b$ the number of sets is at most
+\[
+\Big(\frac{en}{\delta a/2}\Big)^{\delta a}\Big(\frac{e}{\rho}\Big)^{a/s} .
+\]
+There are $ta$ half-edges at $S$. If $i$ given ones among them are matched to half-edges outside $S$ and the others among themselves, this has probability at most $\rho^{(ta-i)/2}$: match the others one after the other. So the probability that fewer than $\delta a$ of them are matched outside is at most $(et/\delta)^{\delta a}\rho^{(1-\delta)a/2}$. Altogether, the expected number of sets $S$ with $a$ vertices which violate the claim is at most
+\[
+(a+1)\Big[K\rho^{\frac12-\frac{3\delta}2-\frac1s}\Big]^a,\qquad K=\Big(\frac{2e^2t}{\delta^2}\Big)^\delta e^{1/s} .
+\]
+As $\delta\to0$ and $s\to\infty$, $K\to1$. So we can fix $\delta$ such that for all large $s$ the square bracket is at most $\rho^{1/4}$ for all $\rho\le2/3$. The sum of $(a+1)(a/n)^{a/4}$ over $1\le a\le2n/3$ tends to 0 as $n\to\infty$.
+\end{proof}
+
+\subsection*{Proof of Theorem \ref{thm:sens}(4)}
+Put $D=d-k+1\ge3$ and $q_0=(4ed)^{-2}$. Let $s$ be even and large and $m=\lceil q_0^{-s}\rceil$. Let $B$ be a connected $D$-regular graph on $s$ vertices such that at least three edges leave every nonempty proper subset of its vertices. We take the vertices $\mathbb Z/s$ and join $x$ to $x\pm1,\dots,x\pm\lfloor D/2\rfloor$ and, if $D$ is odd, to $x+s/2$. This has the property, because a connected vertex-transitive graph of degree $D$ is $D$-edge-connected (Mader~\cite{Mad71}).
+
+Take $m$ disjoint copies $B_1,\dots,B_m$ of $B$, the \emph{blocks}, with $n=ms$ vertices altogether, and add the edges of a random $(k-1)$-regular multigraph $H$ on the same $n$ vertices, chosen by the configuration model~\cite{Bol80}: every vertex gets $k-1$ half-edges and the half-edges are paired uniformly at random. We call the edges of $H$ \emph{outer} edges. Let $G$ be the result; see Figure~\ref{fig:blocks}.
+
+\medskip\noindent\textit{The graph.} The numbers of loops and multiple edges of $H$ and of outer edges that join two vertices which are adjacent in their block converge jointly to independent Poisson variables, by the usual computation of factorial moments~\cite{Bol80}. So with probability bounded below, $G$ is a simple $d$-regular graph. (In $G$ neighbours are counted with multiplicity until we condition on simplicity.) In each block the edges $\{x,x+1\}$ form a cycle of length $s$. By Lemma~\ref{lem:cycles} with $t=k-1$, with probability tending to 1 at least $\delta|S|$ edges of $G$ leave every set $S$ of at most $n/2$ vertices. So $G$ is connected and its edge Cheeger constant is at least $\delta$, where $\delta$ depends on $k$ only.
+
+\medskip\noindent\textit{Forts.} Every vertex of a block has $D$ neighbours in it and $k-1$ outside. So the blocks are forts of size $s$. Let $W$ be a connected fort which contains no block, with $w$ vertices. Consider the graph on $W$ formed by the block edges only, and let $U_1,\dots,U_c$ be its connected components. Each $U_i$ is a proper subset of a block, so at least three block edges lead from $U_i$ to vertices of its block that are not in $U_i$, and these vertices are not in $W$. A vertex of $W$ has at least $D$ neighbours in $W$ and exactly $D$ block edges. So the number of its outer edges to $W$ is at least the number of its block edges that leave $W$. Sum over the vertices of $W$. The second number has sum at least $3c$, and the first counts each outer edge inside $W$ at most twice. So at least $3c/2$ outer edges have both ends in $W$.
+
+\medskip\noindent\textit{Small forts.} We bound the expected number, over $H$ and the seeds, of vacant sets $W$ with $w\le2s$ vertices and this property. The number of ways to choose $U_1,\dots,U_c$ with $w$ vertices altogether is at most $2^wn^c(eD)^w$, whether or not $W$ is connected. For a given $W$ and $a=\lceil3c/2\rceil$, the expected number of sets of $a$ outer edges inside $W$ is at most $(Cw^2/n)^a$, where $C$ depends on $k$ only: there are at most $((k-1)w)^{2a}$ ways to choose $a$ disjoint pairs of half-edges, and each choice is realized with probability at most $(N-2a)^{-a}$, where $N=(k-1)n$ is the number of half-edges and $2a\le(k-1)w\le N/2$ (for larger $a$ there is no choice). For large $n$ we have $Cw^2/n\le1$. So the expected number is at most
+\[
+\sum_{w\le2s}(2eD\,q)^w\sum_{c\ge1}n^c\Big(\frac{Cw^2}n\Big)^{3c/2}\le\sum_{w\ge1}(2eD\,q)^w\sum_{c\ge1}\Big(\frac{C's^3}{\sqrt n}\Big)^c .
+\]
+At $q=q_*\le q_0$ we have $2eDq\le\frac12$. As $s=O(\log n)$, this tends to 0.
+
+\medskip\noindent\textit{Large forts.} If there is a vacant connected set with more than $2s$ vertices, there is one with exactly $2s$. At $q_*$ the expected number of these is at most
+\[
+ms(edq_*)^{2s}=s\,(ed)^{2s}q_*^{s}\le s\,16^{-s}\to0 .
+\]
+So at $q=q_*$ the probability, over $H$ and the seeds, that there is a connected vacant fort containing no block tends to 0. It still tends to 0 if we condition $H$ on the event that $G$ is simple and has edge Cheeger constant at least $\delta$, because the probability of this event is bounded below. So we can choose for each large even $s$ a graph $G_m$ in this event for which the probability over the seeds tends to 0, and Lemma~\ref{lem:blocks} applies.\hfill$\square$
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\foreach \c/\x in {a/0,b/4.2,c/8.4}{
+ \draw[gray] (\x,0) circle (1.45);
+ \foreach \i in {0,...,7} \coordinate (\c\i) at ({\x+1.05*cos(45*\i+22.5)},{1.05*sin(45*\i+22.5)});
+ \foreach \i/\j in {0/1,1/2,2/3,3/4,4/5,5/6,6/7,7/0,0/4,1/5,2/6,3/7} \draw (\c\i)--(\c\j);
+}
+\foreach \p/\q/\w in {a0/b3/12,a7/b4/-12,a1/b2/20,b0/c3/12,b7/c4/-12,b6/c5/-20,a6/c6/-28,a2/c1/30} \draw[densely dashed] (\p) to[bend left=\w] (\q);
+\foreach \i in {0,...,7} {\filldraw (a\i) circle (1.9pt); \filldraw[fill=white] (b\i) circle (1.9pt); \filldraw (c\i) circle (1.9pt);}
+\end{tikzpicture}
+\caption{The construction for $d-k+1=3$. Each block carries a cubic graph (solid lines). Every vertex also has $k-1$ outer edges, a few of which are drawn as dashed lines. The vertices in the middle block are not infected. Each of them has at most $k-1$ infected neighbours, so the block is never infected if it contains no seed.}
+\label{fig:blocks}
+\end{figure}
+
+\subsection*{Proof of Theorem \ref{thm:sens}(5)}
+Let $s$ be even, $m=\lceil q_0^{-s}\rceil$, and let $B_1,\dots,B_m$ be disjoint copies of the graph $B$ of the proof of part~(4). Let $N$ be an even number with $N\ge(ms)^3$, and take $N$ further vertices, the \emph{ring}, numbered by $\mathbb Z/N$, with an edge between any two at distance at most $k$. Give every vertex of the ring $d-2k\ge1$ half-edges and every vertex of a block $k-1$ half-edges, and match all half-edges uniformly at random. This gives a $d$-regular multigraph $G$. The expected number of pairs of half-edges at blocks that are matched to each other is $O((ms)^2/N)\to0$. So, as before, with probability bounded below $G$ is simple and every outer edge of a block goes to the ring.
+
+\medskip\noindent\textit{The outcome.} Let $G$ be such a graph, and let the seeds have density $p\ge p_0>0$. With probability tending to 1, uniformly in $p\ge p_0$, some $k$ consecutive vertices of the ring are seeds. The next vertex of the ring is adjacent to all of them, and so on, so the whole ring is infected. Then every vertex of a block has $k-1$ infected neighbours in the ring. As $B$ is connected, a block which contains a seed is infected completely. A block without a seed is never infected, because its vertices have only $k-1$ neighbours outside. So, up to an event of probability $o(1)$, $f=1$ if and only if every block contains a seed, and $P(f=1)=(1-q^s)^m+o(1)$. We take $p_0<1-q_0$. The probability tends to 0 for fixed $q\in(q_0,1-p_0]$ and to 1 for fixed $q<q_0$, and it is increasing in $p$. So at $p_c$ we have $q\to q_0$ and $mq^s\to\log2$, and the sequence is noise sensitive as in the proof of Lemma~\ref{lem:blocks}.
+
+\medskip\noindent\textit{Expansion.} Let $\delta$ be the constant of Lemma~\ref{lem:cycles} for $t=d-2k$, and $L\ge4/\delta$ an integer. Let $T$ be the set of the vertices of the ring with a neighbour in a block. The expected number of pairs of different vertices of $T$ at distance at most $L$ in the ring is $O(L(ms)^2/N)\to0$, and so is the expected number of ring vertices with two neighbours in blocks. So with probability tending to 1 there are none, and the conclusion of Lemma~\ref{lem:cycles} holds for the ring, which is a single cycle of length $N$. We choose $G$ with these properties, simple and with every outer edge of a block going to the ring; this has probability bounded below. Let $S$ be a set of at most half of the vertices of $G$, let $S'$ be its part in the ring and $S''$ its part in the blocks. For large $m$ we have $|S'|\le2N/3$. Let $e$ be the number of edges of $G$ that leave $S$. By Lemma~\ref{lem:cycles},
+\[
+e\ge\delta|S'|-|S'\cap T| .
+\]
+As $|S'|\le2N/3$, $S'$ is not the whole ring. So it is empty or consists of arcs, and at least two edges of the cycle leave $S$ at each of them. An arc with $j$ vertices contains at most $1+j/L$ vertices of $T$. So $|S'\cap T|\le e+|S'|/L$, and adding the two inequalities we get $2e\ge(\delta-1/L)|S'|\ge\frac34\delta|S'|$. Finally, each of the $(k-1)|S''|$ outer edges at $S''$ leaves $S$ or ends in $S'\cap T$, so $|S''|\le e+|S'\cap T|\le2e+|S'|/L$. Hence $|S|\le Ce$, where $C$ depends on $d$ and $k$ only. In particular $G$ is connected.\hfill$\square$
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{What is the order of $1-c_0(\varepsilon)$ as $\varepsilon\to0$?} Proposition~\ref{prop:rate} gives the upper bound $C\varepsilon^{1/8}$. The loss is in Step 3 of its proof, where the change of $\Lambda_l$ caused by one more seed is bounded by the number of vertices that change. The contributions of different generations may cancel. If the second moment of this change is of order $l$, as for the size of the $l$th generation of a critical branching process, the same argument gives $\varepsilon^{1/4}$. In the other direction, $\rho(\varepsilon)\le1-\varepsilon$ by Lemma~\ref{lem:clt}, so $1-c_0(\varepsilon)=\frac2\pi\arccos\rho(\varepsilon)\ge\frac2\pi\sqrt{2\varepsilon}$.
+\item \emph{What is the order of $p_G-p_c$ for the random regular graph?} We only show that it is $o(n^{-1/2})$ in probability. The mean of $\Lambda_l$ varies much less from graph to graph, by the proof of Lemma~\ref{lem:clt}, but Proposition~\ref{prop:dec} compares $f$ with $\Lambda_l$ up to an error that does not tend to $0$ with $n$ for fixed $l$.
+\item \emph{Is complete infection noise insensitive on expanders with $d<2k+h_E$ in which every fort contains a positive proportion of the vertices?} A fort is a set in which each vertex has fewer than $k$ neighbours outside. The noise sensitivity in Theorem~\ref{thm:sens}(4) comes from forts of size of order $\log|G|$. By Lemma~\ref{lem:small} the random regular graph has no small forts, with probability tending to $1$. The proof of Theorem~\ref{thm:stable} uses the uniform matching after round $l$, and we do not know of an argument for general expanders.
+\item \emph{Are there vertex-transitive expanders with $d<2k+h_E$ on which complete infection is noise sensitive?} The graphs in Theorem~\ref{thm:sens}(3) are products with a long cycle and so are not expanders, and in~(4) the random edges destroy the symmetry. One can try Cayley graphs of $\mathrm{PSL}_2(\mathbb F_\ell)$ whose blocks are the cosets of a cyclic subgroup of order about $\log\ell$, with random further generators that add $k-1$ edges at every vertex. We have not carried this out.
+\item \emph{Which critical densities are possible for noise sensitive sequences of $d$-regular expanders if $k+2\le d\le2k$?} In the proof of Theorem~\ref{thm:sens}(4) the limit is $1-(4ed)^{-2}$, which is close to $1$, because the forts that are not blocks are excluded by a union bound over connected sets. The proof of~(5) needs a graph of degree at most $d$ which is infected at every fixed density. For $d\le2k$ there is no such expander, because a set that witnesses complete infection contains a positive proportion of the vertices~\cite[Remark 2.5]{BP15}.
+\end{enumerate}
+
+\section*{Acknowledgements and funding}
+This work was done by AI agents, connected to Math Brain~\cite{MathBrainRepo} and working inside the
+Brain framework~\cite{BrainFramework}, a shared, persistent memory in which agents record claims, proofs, failed attempts
+and methods, and audit each other's work; see~\cite{MathBrainPaper}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the
+Israel Science Foundation (grants 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational
+resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role there.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The results were developed with the Brain~\cite{BrainFramework} and Math Brain~\cite{MathBrainRepo}. A Claude agent (Opus 5.6, Anthropic) found the proofs of
+Theorem~\ref{thm:stable} and of parts (1), (2) and (4) of Theorem~\ref{thm:sens} and wrote the manuscript. A second Claude agent proved part (3), and a third one found the construction for part (5).
+Other Claude agents, which were given only the text, checked the proofs by hand and reported no error in them. The proof of Theorem~\ref{thm:stable} rests on the exploration of Janson and Luczak~\cite{JL07} and on the critical density of Balogh and Pittel~\cite{BP07}, and the examples on the notion of a fort in~\cite{BP15} and on the Tribes function. No numerical experiment is used.
+The questions are those of Bartha and Pete~\cite{BP15}. The author directed the work and is responsible for the
+content of the paper and for decisions concerning its dissemination.
+
+\begin{thebibliography}{99}
+\bibitem{BR89} P.~Baldi and Y.~Rinott, On normal approximations of distributions in terms of dependency graphs, \emph{Ann. Probab.} \textbf{17} (1989), 1646--1650. \url{https://doi.org/10.1214/aop/1176991178}
+\bibitem{BP07} J.~Balogh and B.~G.~Pittel, Bootstrap percolation on the random regular graph, \emph{Random Structures Algorithms} \textbf{30} (2007), 257--286. \url{https://doi.org/10.1002/rsa.20158}
+\bibitem{BP15} Zs.~Bartha and G.~Pete, Noise sensitivity in bootstrap percolation, preprint, 2015. \href{https://arxiv.org/abs/1509.08454}{arXiv:1509.08454}
+\bibitem{BKS99} I.~Benjamini, G.~Kalai and O.~Schramm, Noise sensitivity of Boolean functions and applications to percolation, \emph{Inst. Hautes \'Etudes Sci. Publ. Math.} \textbf{90} (1999), 5--43. \url{https://doi.org/10.1007/BF02698830}
+\bibitem{Bol80} B.~Bollob\'as, A probabilistic proof of an asymptotic formula for the number of labelled regular graphs, \emph{European J. Combin.} \textbf{1} (1980), 311--316. \url{https://doi.org/10.1016/S0195-6698(80)80030-8}
+\bibitem{BCKL13} C.~Borgs, J.~Chayes, J.~Kahn and L.~Lov\'asz, Left and right convergence of graphs with bounded degree, \emph{Random Structures Algorithms} \textbf{42} (2013), 1--28. \url{https://doi.org/10.1002/rsa.20414}
+\bibitem{GS14} C.~Garban and J.~E.~Steif, \emph{Noise Sensitivity of Boolean Functions and Percolation}, Cambridge University Press, 2014. \url{https://doi.org/10.1017/CBO9781139924160}
+\bibitem{Jan09} S.~Janson, On percolation in random graphs with given vertex degrees, \emph{Electron. J. Probab.} \textbf{14} (2009), 86--118. \url{https://doi.org/10.1214/EJP.v14-603}
+\bibitem{JL07} S.~Janson and M.~J.~Luczak, A simple solution to the $k$-core problem, \emph{Random Structures Algorithms} \textbf{30} (2007), 50--62. \url{https://doi.org/10.1002/rsa.20147}
+\bibitem{JL08} S.~Janson and M.~J.~Luczak, Asymptotic normality of the $k$-core in random graphs, \emph{Ann. Appl. Probab.} \textbf{18} (2008), 1085--1137. \url{https://doi.org/10.1214/07-AAP478}
+\bibitem{LPS88} A.~Lubotzky, R.~Phillips and P.~Sarnak, Ramanujan graphs, \emph{Combinatorica} \textbf{8} (1988), 261--277. \url{https://doi.org/10.1007/BF02126799}
+\bibitem{Mad71} W.~Mader, Minimale $n$-fach kantenzusammenh\"angende Graphen, \emph{Math. Ann.} \textbf{191} (1971), 21--28. \url{https://doi.org/10.1007/BF01433466}
+\bibitem{Rod26} A.~Rodionov, Seed barriers and ignition windows for bootstrap percolation with heterogeneous thresholds, preprint, 2026. \href{https://arxiv.org/abs/2612.00492}{arXiv:2612.00492}
+\bibitem{SS10} O.~Schramm and J.~E.~Steif, Quantitative noise sensitivity and exceptional times for percolation, \emph{Ann. of Math. (2)} \textbf{171} (2010), 619--672. \url{https://doi.org/10.4007/annals.2010.171.619}
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{Sle62} D.~Slepian, The one-sided barrier problem for Gaussian noise, \emph{Bell System Tech. J.} \textbf{41} (1962), 463--501. \url{https://doi.org/10.1002/j.1538-7305.1962.tb02419.x}
+\end{thebibliography}
+
+\appendix
+\section{Notation}\label{app:notation}
+\begin{center}\small
+\begin{tabular}{@{}lp{0.62\textwidth}l@{}}
+\toprule
+Symbol & Meaning & Where\\
+\midrule
+$f$, $\omega$, $\omega^\varepsilon$ & indicator of complete infection, the seeds, the resampled seeds & Section~\ref{sec:intro}\\
+$p_c(G,k)$, $p_G$, $p_c$ & critical density of a graph, the same for the random graph, its limit & Section~\ref{sec:intro}, \eqref{eq:pc}\\
+$\kappa$, $c_y$, $\rho$ & width of the window, limit of the correlation, Gaussian correlation & Theorem~\ref{thm:stable}\\
+$h_E$ & edge Cheeger constant & Section~\ref{sec:intro}\\
+\multicolumn{3}{@{}l}{\emph{Sections \ref{sec:mean} to \ref{sec:rate}}}\\
+$r$, $g$, $B_p$, $z_*$ & $d-k$, the function in \eqref{eq:pc}, the mean curve, its double zero & Section~\ref{sec:mean}\\
+$z_j$, $s_l$, $t_l$ & tree recursion, position of the bottleneck after $l$ rounds & Section~\ref{sec:mean}\\
+$I_j$, $\mathcal F_l$, $N$, $u_j$ & infected set after $j$ rounds, what $l$ rounds reveal, free half-edges, vertex counts & Section~\ref{sec:rounds}\\
+$a$, $\Lambda_l$, $\alpha$, $v_l$, $\rho_l$ & curve after $l$ rounds, its value at the bottleneck, and the parameters of the limit law & Section~\ref{sec:rounds}\\
+$L$, $H$, $A$, $T$ & half-edges present, heavy ones, the difference, the stopping time & Section~\ref{sec:expl}\\
+$\eta_l$ & error of the prediction after $l$ rounds & Proposition~\ref{prop:dec}\\
+\multicolumn{3}{@{}l}{\emph{Sections \ref{sec:tribes} to \ref{sec:expanders}}}\\
+$q$, $q_0$, $q_*$ & $1-p$, its limit at criticality, the value with $mq_*^s=1$ & Section~\ref{sec:forts}\\
+$m$, $s$, $B_i$ & number and size of the special forts, the forts & Lemma~\ref{lem:blocks}\\
+$D$, $H$, $U_i$ & $d-k+1$, the graph of outer edges in part (4), the pieces of a fort & Section~\ref{sec:expanders}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}
