@@ -1,5 +1,7 @@
 # Noise in bootstrap percolation on regular graphs
 
+Zenodo: [doi:10.5281/zenodo.25565582](https://doi.org/10.5281/zenodo.25565582) (all versions).
+
 Yitzchak Shmalo
 
 In k-neighbour bootstrap percolation on a finite graph every vertex is a seed with probability p, and a vertex with at least k infected neighbours becomes infected. The paper asks how the event that everything is finally infected reacts, at the critical density, when a small fraction of the seeds is resampled. It answers two questions of Zs. Bartha and G. Pete ([Noise sensitivity in bootstrap percolation](https://arxiv.org/abs/1509.08454), Questions 1.3 and 1.4).
