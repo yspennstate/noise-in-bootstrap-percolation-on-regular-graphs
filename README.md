@@ -1,5 +1,7 @@
 # Noise in bootstrap percolation on regular graphs
 
+[Paper (PDF)](paper/main.pdf)
+
 Zenodo: [doi:10.5281/zenodo.25565582](https://doi.org/10.5281/zenodo.25565582) (all versions).
 
 Yitzchak Shmalo
